@@ -1,0 +1,83 @@
+.swhRoot {
+  position: relative;
+  height: 100%;
+  /* --header-h is set dynamically by the component */
+}
+
+.swhHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.swhViewport {
+  position: absolute;
+  inset: 0;
+  padding-top: var(--header-h, 56px);
+  /* inset: var(--header-h, 56px) 0 0 0;  */
+}
+
+/* Real list: hidden native scrollbar; content still scrolls under header visually */
+.swhList {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  padding-top: var(--header-h, 56px); /* keep first row fully visible at top */
+  overflow: hidden; /* proxy is the only scrollport by default */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  will-change: scroll-position;
+  transform: translateZ(0);
+}
+.swhList::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.swhItems > * {
+  background: #fff;
+}
+
+/* Proxy scrollport: covers content area below header; shows the visible scrollbar */
+.swhProxy {
+  position: absolute;
+  top: var(--header-h, 56px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 10;
+  background: transparent;
+  -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
+  transform: translateZ(0);
+  touch-action: pan-y;
+}
+
+.swhSpacer {
+  width: 1px; /* minimal width, height defines scroll range */
+}
+
+.swhListGutter {
+  /* Gutter: the list itself scrolls (wheel/trackpad anywhere) */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.swhListGutter::-webkit-scrollbar {
+  /* Keep native list scrollbar hidden; proxy shows the draggable thumb */
+  width: 0;
+  height: 0;
+}
+.swhProxyGutter {
+  /* Thin draggable strip aligned to the right */
+  left: auto;
+  right: 0;
+  width: var(--sbw, 14px);
+  touch-action: pan-y;
+}
